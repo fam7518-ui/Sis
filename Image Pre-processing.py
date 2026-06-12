@@ -83,7 +83,16 @@ def fix_ocr_number(text):
 if sys.stdout.encoding != "utf-8":
     sys.stdout.reconfigure(encoding="utf-8")
 
-GENAI_API_KEY = "AIzaSyAVGG3NHt_YEtEtBVZwA8pI5Imz-WIGmmc"
+# 🔒 โหลด Gemini API Key จากไฟล์ลับ
+try:
+    with open("gemini_key.json", "r", encoding="utf-8") as f:
+        api_data = json.load(f)
+        GENAI_API_KEY = api_data["gemini_api_key"]
+except FileNotFoundError:
+    from tkinter import messagebox
+    messagebox.showerror("System Error", "ไม่พบไฟล์ gemini_key.json\nกรุณาตรวจสอบไฟล์ API Key")
+    sys.exit()
+
 gemini_client = genai.Client(api_key=GENAI_API_KEY)
 
 
